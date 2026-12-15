@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-assoc-9411-fra-medef
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.medefindustryrulecatalog.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-assoc-9411-fra-medef")
+  (:iri-base "https://itonami.cloud/ns/medef-industry-rule-catalog#")
+
+  (class :medef-industry-rule-catalog/AssociationRule
+    (:extends [:kotoba/Resource])
+    (:implements [:medef-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :medef-industry-rule-catalog/ruleId)
+    (:required [:medef-industry-rule-catalog/ruleId :medef-industry-rule-catalog/ruleTitle :medef-industry-rule-catalog/ruleCategory :medef-industry-rule-catalog/urlProvenance :medef-industry-rule-catalog/isVerified :medef-industry-rule-catalog/lastUpdated :medef-industry-rule-catalog/governorId])
+    (:invariant "ruleIsVerified implies urlProvenance is not wikipedia-corroborated")
+    (:meaning "Enforces that every AssociationRule must carry a urlProvenance label and cannot be marked verified without official source evidence."))
+
+  (class :medef-industry-rule-catalog/HistoricalFact
+    (:extends [:kotoba/Resource])
+    (:implements [:medef-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :medef-industry-rule-catalog/factId)
+    (:required [:medef-industry-rule-catalog/factId :medef-industry-rule-catalog/factDescription :medef-industry-rule-catalog/eventYear :medef-industry-rule-catalog/sourceUrl :medef-industry-rule-catalog/provenanceLabel :medef-industry-rule-catalog/isCorroborated :medef-industry-rule-catalog/constitutionId :medef-industry-rule-catalog/entryId])
+    (:invariant "provenanceLabel equals wikipedia-corroborated implies isCorroborated is false")
+    (:meaning "Guarantees that historical facts with wikipedia-corroborated provenance are flagged as lower confidence and cannot be silently promoted."))
+
+  (class :medef-industry-rule-catalog/AssociationConstitution
+    (:extends [:kotoba/Resource])
+    (:implements [:medef-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :medef-industry-rule-catalog/constitutionId)
+    (:required [:medef-industry-rule-catalog/constitutionId :medef-industry-rule-catalog/constitutionTitle :medef-industry-rule-catalog/seatLocation :medef-industry-rule-catalog/durationYears :medef-industry-rule-catalog/duesStructure :medef-industry-rule-catalog/compositionDescription :medef-industry-rule-catalog/urlProvenance :medef-industry-rule-catalog/memberId])
+    (:invariant "isicCode equals 9411 or raise error")
+    (:meaning "Ensures that every MemberEnterprise is classified under ISIC 9411 and cannot be reclassified without a new catalog entry."))
+
+  (class :medef-industry-rule-catalog/MemberEnterprise
+    (:extends [:kotoba/Resource])
+    (:implements [:medef-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :medef-industry-rule-catalog/memberId)
+    (:required [:medef-industry-rule-catalog/memberId :medef-industry-rule-catalog/memberName :medef-industry-rule-catalog/isicCode :medef-industry-rule-catalog/membershipTier :medef-industry-rule-catalog/joinDate :medef-industry-rule-catalog/isActive])
+    (:invariant "lastAuditDate plus auditFrequency interval must precede new audit date")
+    (:meaning "Prevents scheduling an audit more frequently than the governor's mandated auditFrequency allows."))
+
+  (class :medef-industry-rule-catalog/ComplianceGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:medef-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :medef-industry-rule-catalog/governorId)
+    (:required [:medef-industry-rule-catalog/governorId :medef-industry-rule-catalog/governorName :medef-industry-rule-catalog/governorScope :medef-industry-rule-catalog/auditFrequency :medef-industry-rule-catalog/lastAuditDate :medef-industry-rule-catalog/isAutomated])
+    (:invariant "catalogTick is monotonically increasing across all CatalogEntry instances")
+    (:meaning "Ensures catalog entries are added in strictly increasing tick order within the 16-country campaign."))
+
+  (class :medef-industry-rule-catalog/CatalogEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:medef-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :medef-industry-rule-catalog/entryId)
+    (:required [:medef-industry-rule-catalog/entryId :medef-industry-rule-catalog/entryType :medef-industry-rule-catalog/catalogTick :medef-industry-rule-catalog/iso3166Code :medef-industry-rule-catalog/isicCode :medef-industry-rule-catalog/provenanceQuality :medef-industry-rule-catalog/lastModified :medef-industry-rule-catalog/ruleId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A single entry in the MEDEF industry rule/history catalog with provenance and cross-referencing metadata."))
+
+  (relation :medef-industry-rule-catalog/governsRule
+    (:from :medef-industry-rule-catalog/ComplianceGovernor)
+    (:to :medef-industry-rule-catalog/AssociationRule)
+    (:foreign-key :medef-industry-rule-catalog/governorId))
+
+  (relation :medef-industry-rule-catalog/containsHistoricalFact
+    (:from :medef-industry-rule-catalog/AssociationConstitution)
+    (:to :medef-industry-rule-catalog/HistoricalFact)
+    (:foreign-key :medef-industry-rule-catalog/constitutionId))
+
+  (relation :medef-industry-rule-catalog/memberOfAssociation
+    (:from :medef-industry-rule-catalog/MemberEnterprise)
+    (:to :medef-industry-rule-catalog/AssociationConstitution)
+    (:foreign-key :medef-industry-rule-catalog/memberId))
+
+  (relation :medef-industry-rule-catalog/catalogsEntry
+    (:from :medef-industry-rule-catalog/AssociationRule)
+    (:to :medef-industry-rule-catalog/CatalogEntry)
+    (:foreign-key :medef-industry-rule-catalog/ruleId))
+
+  (relation :medef-industry-rule-catalog/referencesHistoricalFact
+    (:from :medef-industry-rule-catalog/CatalogEntry)
+    (:to :medef-industry-rule-catalog/HistoricalFact)
+    (:foreign-key :medef-industry-rule-catalog/entryId))
+
+  (action :medef-industry-rule-catalog/verify-rule-provenance
+    (:target :medef-industry-rule-catalog/AssociationRule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a rule entry as individually verified against official MEDEF sources and updates the provenance label."))
+
+  (action :medef-industry-rule-catalog/register-member-enterprise
+    (:target :medef-industry-rule-catalog/MemberEnterprise)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Adds a new member enterprise to the MEDEF catalog with ISIC 9411 classification and membership tier."))
+
+  (action :medef-industry-rule-catalog/record-historical-fact
+    (:target :medef-industry-rule-catalog/HistoricalFact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Adds a new historical fact entry with source URL and provenance quality label to the constitution record."))
+
+  (action :medef-industry-rule-catalog/schedule-compliance-audit
+    (:target :medef-industry-rule-catalog/ComplianceGovernor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates the last audit date and triggers a new audit cycle for the compliance governor."))
+
+  (action :medef-industry-rule-catalog/promote-catalog-entry
+    (:target :medef-industry-rule-catalog/CatalogEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Upgrades the provenance quality tier of a catalog entry after cross-referencing with additional sources."))
+
+)
