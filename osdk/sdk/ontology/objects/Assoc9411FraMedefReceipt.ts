@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ComplianceGovernor } from './ComplianceGovernor.js';
-import type { CatalogEntry } from './CatalogEntry.js';
+import type { Assoc9411FraMedefSchemeEntry } from './Assoc9411FraMedefSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,28 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace AssociationRule {
+export namespace Assoc9411FraMedefReceipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorId'
-    | 'isVerified'
-    | 'lastUpdated'
-    | 'ruleCategory'
-    | 'ruleId'
-    | 'ruleTitle'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'urlProvenance'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly catalogEntries: CatalogEntry.ObjectSet;
-    readonly governingEntity: $SingleLinkAccessor<ComplianceGovernor>;
+    readonly schemeEntry: $SingleLinkAccessor<Assoc9411FraMedefSchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,39 +70,39 @@ export namespace AssociationRule {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly governorId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'ReceiptId'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleCategory'
+     *   display name: 'RootCid'
      */
-    readonly ruleCategory: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly ruleId: $PropType['string'];
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleTitle'
+     *   display name: 'StorageBackend'
      */
-    readonly ruleTitle: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,47 +112,47 @@ export namespace AssociationRule {
     /**
      *   property status: active
      *
-     *   display name: 'UrlProvenance'
-     */
-    readonly urlProvenance: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<AssociationRule, AssociationRule.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Assoc9411FraMedefReceipt, Assoc9411FraMedefReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AssociationRule.Props = keyof AssociationRule.Props,
-  > = $Osdk.Instance<AssociationRule, OPTIONS, K>;
+    K extends keyof Assoc9411FraMedefReceipt.Props = keyof Assoc9411FraMedefReceipt.Props,
+  > = $Osdk.Instance<Assoc9411FraMedefReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AssociationRule.Props = keyof AssociationRule.Props,
+    K extends keyof Assoc9411FraMedefReceipt.Props = keyof Assoc9411FraMedefReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface AssociationRule extends $ObjectTypeDefinition {
+export interface Assoc9411FraMedefReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'AssociationRule';
-  primaryKeyApiName: 'ruleId';
+  apiName: 'Assoc9411FraMedefReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: AssociationRule.ObjectSet;
-    props: AssociationRule.Props;
-    linksType: AssociationRule.Links;
-    strictProps: AssociationRule.StrictProps;
-    requiredProps: 'ruleId';
-    apiName: 'AssociationRule';
-    description: 'A self-regulatory rule or code of conduct published by MEDEF for member enterprises.';
-    displayName: 'Industry Association Rule';
+    objectSet: Assoc9411FraMedefReceipt.ObjectSet;
+    props: Assoc9411FraMedefReceipt.Props;
+    linksType: Assoc9411FraMedefReceipt.Links;
+    strictProps: Assoc9411FraMedefReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Assoc9411FraMedefReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ASSOC-9411-FRA-MEDEF.';
+    displayName: 'ASSOC-9411-FRA-MEDEF Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,19 +160,24 @@ export interface AssociationRule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      catalogEntries: $ObjectMetadata.Link<CatalogEntry, true>;
-      governingEntity: $ObjectMetadata.Link<ComplianceGovernor, false>;
+      schemeEntry: $ObjectMetadata.Link<Assoc9411FraMedefSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'ruleId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,39 +205,39 @@ export interface AssociationRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorId'
+       *   display name: 'OntologyVerificationState'
        */
-      governorId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'ReceiptId'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'RepositoryAnchorId'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleCategory'
+       *   display name: 'RootCid'
        */
-      ruleCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleId'
+       *   display name: 'SchemeEntryId'
        */
-      ruleId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleTitle'
+       *   display name: 'StorageBackend'
        */
-      ruleTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,31 +247,31 @@ export interface AssociationRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'UrlProvenance'
-       */
-      urlProvenance: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.AssociationRule';
+    rid: 'ri.Assoc9411FraMedefReceipt';
     status: 'ACTIVE';
-    titleProperty: 'ruleId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const AssociationRule = {
+export const Assoc9411FraMedefReceipt = {
   type: 'object',
-  apiName: 'AssociationRule',
+  apiName: 'Assoc9411FraMedefReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'ruleId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.AssociationRule',
+    rid: 'ri.Assoc9411FraMedefReceipt',
   },
-} satisfies AssociationRule & { internalDoNotUseMetadata: { rid: string } } as AssociationRule;
+} satisfies Assoc9411FraMedefReceipt & { internalDoNotUseMetadata: { rid: string } } as Assoc9411FraMedefReceipt;
