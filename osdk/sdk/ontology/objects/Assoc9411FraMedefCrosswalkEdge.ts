@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AssociationRule } from './AssociationRule.js';
+import type { Assoc9411FraMedefConceptNode } from './Assoc9411FraMedefConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ComplianceGovernor {
+export namespace Assoc9411FraMedefCrosswalkEdge {
   export type PropertyKeys =
-    | 'auditFrequency'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorId'
-    | 'governorName'
-    | 'governorScope'
-    | 'isAutomated'
-    | 'lastAuditDate'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governedRules: AssociationRule.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Assoc9411FraMedefConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AuditFrequency'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly auditFrequency: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -68,33 +82,33 @@ export namespace ComplianceGovernor {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorId'
+     *   display name: 'MappingRelation'
      */
-    readonly governorId: $PropType['string'];
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GovernorName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly governorName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GovernorScope'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly governorScope: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsAutomated'
+     *   display name: 'TargetConceptCode'
      */
-    readonly isAutomated: $PropType['boolean'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastAuditDate'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly lastAuditDate: $PropType['timestamp'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,38 @@ export namespace ComplianceGovernor {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ComplianceGovernor, ComplianceGovernor.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<
+    Assoc9411FraMedefCrosswalkEdge,
+    Assoc9411FraMedefCrosswalkEdge.ObjectSet
+  > {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ComplianceGovernor.Props = keyof ComplianceGovernor.Props,
-  > = $Osdk.Instance<ComplianceGovernor, OPTIONS, K>;
+    K extends keyof Assoc9411FraMedefCrosswalkEdge.Props = keyof Assoc9411FraMedefCrosswalkEdge.Props,
+  > = $Osdk.Instance<Assoc9411FraMedefCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ComplianceGovernor.Props = keyof ComplianceGovernor.Props,
+    K extends keyof Assoc9411FraMedefCrosswalkEdge.Props = keyof Assoc9411FraMedefCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ComplianceGovernor extends $ObjectTypeDefinition {
+export interface Assoc9411FraMedefCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ComplianceGovernor';
-  primaryKeyApiName: 'governorId';
+  apiName: 'Assoc9411FraMedefCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ComplianceGovernor.ObjectSet;
-    props: ComplianceGovernor.Props;
-    linksType: ComplianceGovernor.Links;
-    strictProps: ComplianceGovernor.StrictProps;
-    requiredProps: 'governorId';
-    apiName: 'ComplianceGovernor';
-    description: 'The governance entity responsible for auditing and enforcing association compliance rules.';
-    displayName: 'Compliance Governor';
+    objectSet: Assoc9411FraMedefCrosswalkEdge.ObjectSet;
+    props: Assoc9411FraMedefCrosswalkEdge.Props;
+    linksType: Assoc9411FraMedefCrosswalkEdge.Links;
+    strictProps: Assoc9411FraMedefCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Assoc9411FraMedefCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ASSOC-9411-FRA-MEDEF concepts to external registries.';
+    displayName: 'ASSOC-9411-FRA-MEDEF Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +163,42 @@ export interface ComplianceGovernor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governedRules: $ObjectMetadata.Link<AssociationRule, true>;
+      sourceConcept: $ObjectMetadata.Link<Assoc9411FraMedefConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'governorId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AuditFrequency'
+       *   display name: 'CanonicalTargetId'
        */
-      auditFrequency: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +220,33 @@ export interface ComplianceGovernor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorId'
+       *   display name: 'MappingRelation'
        */
-      governorId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GovernorName'
+       *   display name: 'OntologyVerificationState'
        */
-      governorName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GovernorScope'
+       *   display name: 'RepositoryAnchorId'
        */
-      governorScope: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsAutomated'
+       *   display name: 'TargetConceptCode'
        */
-      isAutomated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastAuditDate'
+       *   display name: 'TargetSchemeCode'
        */
-      lastAuditDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +260,23 @@ export interface ComplianceGovernor extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ComplianceGovernor';
+    rid: 'ri.Assoc9411FraMedefCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'governorId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ComplianceGovernor = {
+export const Assoc9411FraMedefCrosswalkEdge = {
   type: 'object',
-  apiName: 'ComplianceGovernor',
+  apiName: 'Assoc9411FraMedefCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'governorId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ComplianceGovernor',
+    rid: 'ri.Assoc9411FraMedefCrosswalkEdge',
   },
-} satisfies ComplianceGovernor & { internalDoNotUseMetadata: { rid: string } } as ComplianceGovernor;
+} satisfies Assoc9411FraMedefCrosswalkEdge & {
+  internalDoNotUseMetadata: { rid: string };
+} as Assoc9411FraMedefCrosswalkEdge;
